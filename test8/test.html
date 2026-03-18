@@ -429,7 +429,7 @@
     </div>
 
     <script>
-        let studentsList = [];
+        let contactsList = [];
 
         let contactForm = document.getElementById("contact-form");
         let contactName = document.getElementById("contact-name");
@@ -445,37 +445,37 @@
             let phone = contactPhone.value;
             let email = contactEmail.value;
 
-            let student = {
+            let contact = {
                 name: name,
                 phone: phone,
                 email: email,
             }
 
-            if(student.name === "" || student.phone === "" || student.email === ""){
+            if(contact.name === "" || contact.phone === "" || contact.email === ""){
                 alert("vui lòng nhập đủ thông tin");
                 return;
             }
 
-            studentsList.push(student);
-            alert("thêm học sinh thành công");
+            contactsList.push(contact);
+            alert("thêm liên hệ thành công");
 
             contactName.value = "";
             contactPhone.value = "";
             contactEmail.value = "";
 
-            renderStudents();
+            renderContacts();
         })
 
         //hiển thị
-        function renderStudents(){
+        function renderContacts(){
             contactTbody.innerHTML = "";
-            studentsList.forEach((student, index) => {
+            contactsList.forEach((contact, index) => {
             let tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${index + 1}</td>
-                <td>${student.name}</td>
-                <td>${student.phone}</td>
-                <td>${student.email}</td>
+                <td>${contact.name}</td>
+                <td>${contact.phone}</td>
+                <td>${contact.email}</td>
                 <td>
                     <div class="action-buttons">
                         <button class="btn-edit">Sửa</button>
@@ -491,12 +491,12 @@
         function deleteStudent(index){
             let confirmDelete = confirm("Bạn có chắc chắn muốn xóa liên hệ này?");
             if(confirmDelete){
-                studentsList.splice(index, 1);
-                renderStudents();
+                contactsList.splice(index, 1);
+                renderContacts();
             }
         }
 
-        renderStudents();
+        renderContacts();
     </script>
   </body>
 </html>
